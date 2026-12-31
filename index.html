@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dcf5ff">
+<title>KreARTif Corner by Mr.Asnawi Romly</title>
+<meta name="description" content="Sepuluh aktiviti seni interaktif untuk murid prasekolah, dengan panduan guru dan lembaran aktiviti.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%237458d7' d='M4 24a21 21 0 1 1 25 21q-8 1-6-7q4-6-4-5Q4 36 4 24'/%3E%3Ccircle fill='%23ff849c' cx='13' cy='22' r='5'/%3E%3Ccircle fill='%23ffd851' cx='23' cy='13' r='5'/%3E%3Ccircle fill='%2336ebc1' cx='35' cy='20' r='5'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="match.css">
+<link rel="stylesheet" href="build.css">
+<link rel="stylesheet" href="craft.css">
+</head>
+<body>
+<header class="top container">
+ <button type="button" id="stars" class="pill stars" aria-haspopup="dialog"><i class="art" data-art="11" aria-hidden="true"></i><span class="full">Bintang Saya</span><b id="total">0/10</b></button>
+ <button type="button" id="home" class="pill" hidden><i data-icon="house"></i>Menu</button>
+ <div class="options">
+  <button id="guide" class="pill" aria-label="Panduan Guru" aria-haspopup="dialog"><i data-icon="book-open"></i><span>Panduan<span class="full"> Guru</span></span></button>
+  <button id="music" class="circle audio" aria-label="Muzik latar" aria-pressed="false"><i data-icon="music-2"></i></button>
+  <button id="sound" class="circle audio" aria-label="Kesan bunyi" aria-pressed="true"><i data-icon="volume-2"></i></button>
+ </div>
+</header>
+<main id="gallery">
+ <section class="sky">
+  <div class="banner container">
+   <div class="confetti" aria-hidden="true">
+   <svg class="loop" viewBox="0 0 120 72"><path d="M3 43C30 75 84 52 70 24C60 1 38 36 65 48Q86 67 115 28" stroke="#51b7ed" stroke-dasharray="7 9" stroke-linecap="round" fill="none" stroke-width="5"/></svg>
+   <svg class="curl" viewBox="0 0 120 60"><path d="M6 45C34 -2 64 11 57 33C46 61 17 -1 110 19" stroke="#aa89ef" stroke-linecap="round" stroke-dasharray="6 8" fill="none" stroke-width="5"/></svg>
+   <svg class="heart" viewBox="0 0 51 48"><path d="M24 42S-5 23 7 10Q15 1 24 13C35 -3 52 7 44 22Q38 35 24 42Z" fill="#ff85a3" stroke="#ff6894" stroke-width="3" stroke-linejoin="round"/><path d="M12 17Q12 12 16 13" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+   <svg class="stir" viewBox="0 0 60 65"><path d="M44 13C3 -2 2 33 31 29C61 25 55 53 19 54" stroke="#37c3aa" stroke-linecap="round" fill="none" stroke-width="7"/></svg>
+   <span class="speck sp1"></span><span class="speck sp2"></span><span class="speck sp3"></span><span class="speck sp4"></span><span class="speck sp5"></span>
+   <i class="mini a" data-icon="star"></i><i class="mini b" data-icon="star"></i><i class="mini c" data-icon="star"></i><i class="mini d" data-icon="star"></i>
+   </div>
+   <div class="mascot kitten" aria-hidden="true"></div>
+   <div class="brand">
+    <h1 aria-label="KreARTif Corner"><span class="kre" aria-hidden="true" id="letters"></span><span class="corner" aria-hidden="true">Corner</span></h1>
+    <p class="by">by Mr.Asnawi Romly</p>
+   </div>
+   <div class="mascot bunny" aria-hidden="true"></div>
+  </div>
+  <svg class="cloud-edge" preserveAspectRatio="none" viewBox="0 0 1440 85" aria-hidden="true"><path fill="white" fill-opacity=".53" d="M0 18Q51 -9 88 33Q122 7 177 55T350 52T510 63T797 57T1030 65T1210 34Q1260 4 1320 24Q1380 -12 1440 12V86H0Z"/><path fill="var(--paper)" d="M0 49Q40 12 112 44Q155 17 198 52Q286 22 381 65Q441 40 513 61Q576 34 632 62Q704 21 780 62Q847 34 915 58Q1010 34 1080 60Q1158 29 1220 48Q1278 16 1327 41Q1403 11 1440 42V87H0Z"/></svg>
+ </section>
+ <section class="container choice" aria-labelledby="choose">
+  <div class="chooser">
+   <h2 id="choose"><span class="art" data-art="10" aria-hidden="true"></span>Pilih Aktiviti</h2>
+   <div id="filters" role="group" aria-label="Tapis aktiviti"></div>
+  </div>
+  <div id="cards"></div>
+ </section>
+</main>
+<main id="studio" hidden>
+ <section class="work">
+  <div class="worktop">
+   <div class="gameName"><span class="art" id="currentArt"></span><h1 id="currentTitle" tabindex="-1"></h1></div>
+   <div class="toolbox">
+    <button class="smallBtn" id="worksheet" aria-label="Lembaran aktiviti" title="Lembaran aktiviti"><i data-icon="printer"></i><span>Lembaran</span></button>
+    <button class="smallBtn" id="restart" aria-label="Mula semula" title="Mula semula"><i data-icon="rotate-ccw"></i><span>Mula semula</span></button>
+   </div>
+  </div>
+  <div class="mission">
+   <span id="prompt" role="status" aria-live="polite"></span>
+   <label class="meter"><progress id="meter" value="0" max="1"></progress><span id="score"></span></label>
+  </div>
+  <div id="playArea"></div>
+  <div id="after" hidden></div>
+ </section>
+</main>
+<footer>Diadaptasi daripada siri <strong>Jari Beraksi</strong> oleh CikguANR</footer>
+<dialog id="popup" aria-labelledby="popup-title"><button class="circle close" id="close" aria-label="Tutup"><i data-icon="x"></i></button><div id="panel"></div></dialog>
+<div id="printing"></div>
+<div id="notice" role="status" hidden></div>
+<audio id="song" src="assets/studio.mp3" loop preload="auto"></audio>
+<script>window.games={};window.sheets={};</script>
+<script src="icons.js"></script>
+<script src="lessons.js"></script>
+<script src="match.js"></script>
+<script src="build.js"></script>
+<script src="craft.js"></script>
+<script src="worksheets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+.krc{
+  color:#352a59;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  margin-inline:auto;
+  width:100%;
+  max-width:740px;
+  padding:3px 0 5px;
+  box-sizing:border-box
+}
+.krc .krc-board{
+  display:block;width:100%;height:auto;max-width:690px;margin:0 auto;overflow:visible;
+  touch-action:none;text-align:center
+}
+.krc .krc-tools{display:flex;justify-content:center;align-items:center;gap:12px;margin:13px auto 0;flex-wrap:wrap;min-height:57px}
+.krc .krc-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;border:2px solid #6840c6;background:linear-gradient(#9068f5,#7653dc);
+  padding:11px 23px;color:white;border-radius:22px;font:inherit;font-family:var(--display,inherit);
+  font-size:1.2rem;line-height:1.15;font-weight:700;box-shadow:0 4px 0 #50349d;
+  min-height:48px;transition:transform .15s ease,box-shadow .15s ease;touch-action:manipulation
+}
+.krc .krc-btn>svg{width:23px;height:23px;flex-shrink:0;display:block}
+.krc button:focus-visible{outline:3px solid #3c2998;outline-offset:4px}
+.krc .krc-btn:enabled:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.krc .krc-btn:enabled:active{box-shadow:0 1px 0 #50349d;transform:translateY(3px)}
+.krc .krc-btn:disabled{cursor:default}
+.krc .krc-tap{cursor:pointer;outline:none}
+.krc .krc-tap:focus-visible{filter:drop-shadow(0 0 4px #4e2ed6) drop-shadow(0 0 1px #372260)}
+.krc .krc-tap:hover{filter:brightness(1.04)}
+.krc .krc-chips{display:flex;gap:clamp(4px,1.2vw,10px);align-items:center;justify-content:center;margin:0}
+.krc .krc-chip{border-radius:14px;display:grid;place-items:center;width:49px;height:38px;background:#f6f2ff;border:2px solid #eee7ff;color:#988abf}
+.krc .krc-chip[data-current]{color:#6943be;background:#f0e8ff;border-color:#956cee}
+.krc .krc-chip[data-done]{color:#118461;background:#d8f9e8;border-color:#83dfbb}
+.krc .krc-chip svg{width:76%;height:auto;display:block}
+.krc .krc-grab{cursor:grab}
+.krc .krc-grab:active{cursor:grabbing}
+.krc .krc-wiggle{transform-box:fill-box;transform-origin:center;animation:krc-wiggle .32s ease-out}
+.krc .krc-arrive{transform-box:fill-box;transform-origin:center;animation:krc-arrive .35s ease-out both}
+.krc .krc-roll{animation:krc-roll .55s ease-in-out;transform-box:fill-box;transform-origin:center}
+.krc .krc-fold{animation:krc-fold .58s cubic-bezier(.3,.13,.42,1) both;transform-origin:center bottom;transform-box:fill-box}
+.krc .krc-breathe{animation:krc-breathe 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.krc .krc-clay{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.2vw,12px);width:100%;height:78px}
+.krc button.krc-ball,.krc button.krc-strip{
+  border:0;padding:0;background:none;box-shadow:none;
+  border-radius:18px;cursor:pointer;line-height:1.16;font:inherit;font-weight:800;font-size:1rem;color:inherit;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;max-width:104px;
+  transition:transform .16s ease;touch-action:none
+}
+.krc button.krc-ball{flex:1;max-width:88px}
+.krc button.krc-strip{max-width:390px;width:84%;cursor:grab}
+.krc button.krc-strip:active{cursor:grabbing}
+.krc .krc-ball svg,.krc .krc-strip svg{display:block;width:100%;height:auto;max-height:58px;overflow:visible}
+.krc button.krc-ball:disabled{cursor:default;opacity:.45}
+.krc .krc-ball:not(:disabled):hover{transform:scale(1.1) translateY(-3px)}
+.krc .krc-ball:not(:disabled):active{transform:scale(1.15,.75)}
+.krc .krc-strip.krc-pulling{opacity:.22}
+.krc .krc-ghost{pointer-events:none;position:fixed;z-index:999;transform:translate(-50%,-50%) scale(.83);opacity:.95}
+.krc .krc-ghost>svg{width:100%;height:auto;display:block;overflow:visible}
+@keyframes krc-wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) rotate(-4deg)}75%{transform:translateX(6px) rotate(4deg)}}
+@keyframes krc-arrive{0%{transform:scale(.16);opacity:0}65%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+@keyframes krc-roll{0%{transform:scale(.14,1.35)}40%{transform:scale(.5,.86)}78%{transform:scale(1.04,1.03)}100%{transform:scale(1)}}
+@keyframes krc-fold{0%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+@keyframes krc-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@media(max-width:560px){
+  .krc .krc-tools{gap:8px;margin-top:8px}
+  .krc .krc-btn{font-size:1.05rem;padding:10px 15px}
+  .krc .krc-btn>svg{width:20px;height:20px}
+  .krc .krc-chip{width:34px;height:30px;border-radius:10px}
+  .krc button.krc-ball{font-size:.91rem}
+  .krc .krc-clay{height:68px}
+}
+@media(max-width:380px){
+  .krc .krc-chips{width:100%}
+  .krc .krc-chip{width:38px;height:27px}
+}
+@media(prefers-reduced-motion:reduce){.krc *{animation:none!important;transition:none!important}}
